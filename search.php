@@ -21,6 +21,7 @@ if ($keyword === '') {
 
 // ---- 2. DB接続 ----
 require_once __DIR__ . '/db_connect.php';
+$pdo = connect_to_db();
 
 // ---- 3. キーワード検索（summary・tags・article_labelを対象に部分一致） ----
 $sql = 'SELECT * FROM laws_table

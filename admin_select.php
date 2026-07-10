@@ -110,7 +110,7 @@
 
 <?php
 require_once __DIR__ . '/db_connect.php';
-
+$pdo = connect_to_db();
 $sql  = 'SELECT * FROM laws_table ORDER BY id DESC';
 $stmt = $pdo->prepare($sql);
 

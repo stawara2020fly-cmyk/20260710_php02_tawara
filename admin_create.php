@@ -28,7 +28,7 @@ $summary      = $_POST['summary'];
 
 // DB接続（共通設定を読み込む）
 require_once __DIR__ . '/db_connect.php';
-
+$pdo = connect_to_db();
 // SQL作成 & 実行
 $sql = 'INSERT INTO laws_table
         (law_name, law_id, article_label, article_num, category, tags, summary)

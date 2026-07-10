@@ -70,31 +70,49 @@
     </div>
   <?php endif; ?>
 
+  <?php
+  // AI相談窓口からの自動入力（URLパラメータがあれば初期値として設定）
+  $pre_law_name      = htmlspecialchars($_GET['law_name']      ?? '');
+  $pre_law_id        = htmlspecialchars($_GET['law_id']        ?? '');
+  $pre_article_label = htmlspecialchars($_GET['article_label'] ?? '');
+  $pre_article_num   = htmlspecialchars($_GET['article_num']   ?? '');
+  $pre_category      = htmlspecialchars($_GET['category']      ?? '');
+  $pre_tags          = htmlspecialchars($_GET['tags']          ?? '');
+  $pre_summary       = htmlspecialchars($_GET['summary']       ?? '');
+  $from_ai = !empty($_GET['category']) && $_GET['category'] === 'AI相談ログ';
+  ?>
+
+  <?php if ($from_ai): ?>
+  <div style="background:var(--accent-light);color:var(--accent);padding:12px 16px;border-radius:8px;margin-bottom:20px;font-size:14px;">
+    ✦ AI相談窓口からの内容を自動入力しました。内容を確認・修正してから登録してください。
+  </div>
+  <?php endif; ?>
+
   <div class="search-card">
     <form class="admin-form" action="admin_create.php" method="POST">
 
       <label>法令名 <span style="color:red">*</span></label>
-      <input type="text" name="law_name" placeholder="例：宅地建物取引業法" required>
+      <input type="text" name="law_name" placeholder="例：宅地建物取引業法" value="<?= $pre_law_name ?>" required>
 
       <label>法令ID（e-Gov用） <span style="color:red">*</span></label>
-      <input type="text" name="law_id" placeholder="例：327AC1000000176" required>
+      <input type="text" name="law_id" placeholder="例：327AC1000000176" value="<?= $pre_law_id ?>" required>
       <p class="hint">e-Gov法令検索のURLから確認できます。</p>
 
       <label>条文ラベル <span style="color:red">*</span></label>
-      <input type="text" name="article_label" placeholder="例：第35条" required>
+      <input type="text" name="article_label" placeholder="例：第35条" value="<?= $pre_article_label ?>" required>
 
       <label>条番号（数字のみ） <span style="color:red">*</span></label>
-      <input type="text" name="article_num" placeholder="例：35" required>
+      <input type="text" name="article_num" placeholder="例：35" value="<?= $pre_article_num ?>">
 
       <label>カテゴリ</label>
-      <input type="text" name="category" placeholder="例：不動産・宅建">
+      <input type="text" name="category" placeholder="例：不動産・宅建" value="<?= $pre_category ?>">
 
       <label>検索タグ（カンマ区切り）</label>
-      <input type="text" name="tags" placeholder="例：重要事項説明,契約前,購入者保護">
+      <input type="text" name="tags" placeholder="例：重要事項説明,契約前,購入者保護" value="<?= $pre_tags ?>">
       <p class="hint">キーワード検索の対象になります。カンマ（,）で区切って複数入力できます。</p>
 
       <label>条文の要約 <span style="color:red">*</span></label>
-      <textarea name="summary" placeholder="条文の内容・趣旨を簡潔に記述してください。" required></textarea>
+      <textarea name="summary" placeholder="条文の内容・趣旨を簡潔に記述してください。" required><?= $pre_summary ?></textarea>
 
       <div style="margin-top:20px;">
         <button type="submit">登録する</button>

@@ -14,7 +14,7 @@ if ($id === 0) {
 
 // DB接続
 require_once __DIR__ . '/db_connect.php';
-
+$pdo = connect_to_db();
 // DELETE文（WHEREで必ず1件だけ指定する）
 $sql  = 'DELETE FROM laws_table WHERE id = :id';
 $stmt = $pdo->prepare($sql);

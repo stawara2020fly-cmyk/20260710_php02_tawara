@@ -68,7 +68,7 @@ if ($id === 0) {
 
 // DB接続
 require_once __DIR__ . '/db_connect.php';
-
+$pdo = connect_to_db();
 // 対象レコードを1件取得
 $sql  = 'SELECT * FROM laws_table WHERE id = :id LIMIT 1';
 $stmt = $pdo->prepare($sql);

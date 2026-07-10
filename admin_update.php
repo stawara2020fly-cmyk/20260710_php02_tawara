@@ -35,7 +35,7 @@ $summary       = $_POST['summary'];
 
 // DB接続
 require_once __DIR__ . '/db_connect.php';
-
+$pdo = connect_to_db();
 // UPDATE文
 $sql = 'UPDATE laws_table
         SET law_name      = :law_name,
